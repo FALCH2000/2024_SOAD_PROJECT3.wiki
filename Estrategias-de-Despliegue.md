@@ -1,0 +1,2 @@
+Nosotros usamos Git workflow para el deployment continuo de los servicios. De forma que cuando se trata de desplegar estos tienen que pasar las pruebas, de otra forma no se aprueba el deployment y muestra en donde falló. Esto se puede ver mejor en la siguiente imagen.
+![photo_4954450724369050792_y](https://github.com/FALCH2000/2024_SOAD_PROJECT2/assets/5053572/a5dda58f-fe87-4a92-9eb3-db9e4b39b2d8)
