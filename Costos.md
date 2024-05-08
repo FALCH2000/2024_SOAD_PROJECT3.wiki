@@ -20,11 +20,11 @@ Se utilizó la **calculadora de costos de Google Cloud**, en la cual se ingresar
 
 En cada Cloud Function se estimó un uso máximo de 500 mil personas por mes y un tiempo de respuesta de 500 ms por petición. Estos valores permiten preveer una alza en el uso de la página del restaurante y, al mismo tiempo, mantienen los costos en un precio bajo.
 
-Lo anterior resultó en un costo estimado de $2.46 USD por cada Cloud Function y un costo final para todo el proyecto de $27.06 USD por mes, tomando en cuenta las once Cloud Functions implementadas.
+Lo anterior resultó en un costo estimado de $2,56 USD por cada Cloud Function y un costo final para todo el proyecto de $28,17 USD por mes, tomando en cuenta las once Cloud Functions implementadas.
 
 A continuación, se presenta una imágen con el detalle del costo estimado para cada Cloud Function:
 
-**_Insertar imagen_**
+<img width="869" alt="cloud_functions_costs" src="https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/8a244f79-e16e-4b6c-9b06-0b5890eceeb6">
 
 ***
 
@@ -46,11 +46,11 @@ Lo anterior resultó en un costo estimado de $24,87 USD por mes en total tomando
 
 A continuación, se presenta una imágen con el detalle del costo estimado para cada Cloud Function:
 
-**_Insertar imagen_**
+<img width="867" alt="pub_sub_costs" src="https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/c15bbc55-10f2-45ae-ab74-4b5921d1a278">
 
 ***
 
-La información anterior se encuentra en el siguiente link:
+La información anterior se encuentra en el siguiente link: https://cloud.google.com/products/calculator?hl=es&dl=CiQ4YWY4YmZiZi02ZTY4LTRiMWMtYmY0MS01MzYxYmUzNThjMzIQExokMEI1REM5NDYtMjA0Ny00MkRGLTkwMTMtQzNCN0Y1QTgwNDRB
 
 ## Costos asociados a Github Actions 
 
@@ -58,8 +58,8 @@ Para el despliegue del FrontEnd se utilizó Github Actions, lo cual se puede uti
 
 ## Costos finales
 
-En total, este proyecto necesita $7.15 USD mensuales. 
+En total, este proyecto necesita ... USD mensuales. 
 
 ## Optimización de costos
 
-A modo de recomendación, resulta más conveniente desplegar el FrontEnd en una Cloud Function de Google, pues el costo total del proyecto sería de $4.60 USD. 
+A modo de recomendación ...
