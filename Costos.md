@@ -2,29 +2,55 @@
 
 Se utilizó la **calculadora de costos de Google Cloud**, en la cual se ingresaron los recursos utilizados en el proyecto. Se consideró lo siguiente:
 
-* 10 Google Cloud Functions
-  - 1. ampliar-disponibilidad-reservas 
-  - 
-  - 
-  - 
+***
 
-el uso de tres Google Cloud Functions; una para cada feature de la página del restaurante. En el caso del FrontEnd no se utilizó una Cloud Function, sino Github Actions. Por ende, no se incluye en el presupuesto.
+### Google Cloud Functions
 
-En cada Cloud Function se estimó un uso máximo de _500 mil personas por mes_ y un _tiempo de respuesta de 500 ms por petición_. Estos valores permiten preveer una alza en el uso de la página del restaurante y, al mismo tiempo, mantienen los costos en un precio bajo.
+1. ampliar-disponibilidad-reservas 
+2. crear-reserva
+3. editar-reserva
+4. eliminar-reserva
+5. feedback-chatbot
+6. obtener-calendario
+7. obtener-menu
+8. obtener-recomendacion 
+9. obtener-reserva  
+10. obtener-reservas
+11. restablecer-password  
 
-Lo anterior resultó en un costo estimado de $1.15 USD por cada Cloud Function y un costo final para todo el proyecto de $3.45 USD por mes.
+En cada Cloud Function se estimó un uso máximo de 500 mil personas por mes y un tiempo de respuesta de 500 ms por petición. Estos valores permiten preveer una alza en el uso de la página del restaurante y, al mismo tiempo, mantienen los costos en un precio bajo.
 
-A continuación, se presentan imágenes con el detalle de costo estimado para cada Cloud Function.
+Lo anterior resultó en un costo estimado de $2.46 USD por cada Cloud Function y un costo final para todo el proyecto de $27.06 USD por mes, tomando en cuenta las once Cloud Functions implementadas.
 
-![image](https://github.com/FALCH2000/2024_SOAD_PROJECT2/assets/85376454/23a925ab-cea7-46e7-9035-295ff4963629)
+A continuación, se presenta una imágen con el detalle del costo estimado para cada Cloud Function:
 
-![image](https://github.com/FALCH2000/2024_SOAD_PROJECT2/assets/85376454/122978c1-57b2-42c3-8965-8ca7038802db)
+**_Insertar imagen_**
 
-![image](https://github.com/FALCH2000/2024_SOAD_PROJECT2/assets/85376454/ed878a1a-6648-44be-8dcf-90dc1364b18f)
+***
 
-![image](https://github.com/FALCH2000/2024_SOAD_PROJECT2/assets/85376454/88a92a3d-f10c-4c91-8534-5d4e165159f6)
+### Pub/Sub (Suscripciones)
 
-La información anterior se encuentra en el siguiente link: https://cloud.google.com/products/calculator/estimate-preview/3e25a266-555f-4275-b4d4-3a97d90b8879?hl=es_419 
+1. crear-usuario
+2. restablecer-password
+3. restablecer-password-resultado
+4. crear-reserva
+5. crear-reserva-resultado
+6. editar-reserva
+7. editar-reserva-resultado
+8. eliminar-reserva
+9. eliminar-reserva-resultado
+
+Para cada suscripción se estimó 2 GB como la cantidad de datos publicados diariamente y se configuraron 7 días de retención para los mensajes. Estos valores también permiten preveer una alza en el uso de la página del restaurante y, al mismo tiempo, mantienen los costos en un precio bajo.
+
+Lo anterior resultó en un costo estimado de $24,87 USD por mes en total tomando en cuenta las 9 suscripciones.
+
+A continuación, se presenta una imágen con el detalle del costo estimado para cada Cloud Function:
+
+**_Insertar imagen_**
+
+***
+
+La información anterior se encuentra en el siguiente link:
 
 ## Costos asociados a Github Actions 
 
