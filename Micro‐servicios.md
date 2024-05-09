@@ -10,23 +10,21 @@ Las estructuras de salida se estandarizaron hasta cierto punto, pues cada cloud 
 El valor de data es susceptible a cambios dependiendo del tipo de solicitud y a cual cloud function. Esto se verá a mayor detalle en la siguiente sección.
 # Cloud Functions
 ## Gestor de recomendaciones
-En la siguiente imagen se puede visualizar como es la estructura que se envía al API en el método GET, así como la estructura del resultado que se obtendría por parte del API. 
+Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
+### GET
+Esta solicitud devuelve una recomendación de platillos del menú del restaurante en base a uno o dos platillos ingresados por el usuario.
 
+### URL
+https://us-central1-groovy-rope-416616.cloudfunctions.net/obtener-recomendacion/?dish1=1
 
-![image](https://github.com/Heutlett/2024_SOAD_PROJECT1/assets/48971793/42627dd8-12ba-45af-b71d-15e3b8204c51)
-
-### Parámetros
-Como se puede observar, la consulta de las comidas que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
+### Entrada
+La consulta de las comidas que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
-* SourceType: acepta únicamente alguno de los valores **AI, Local o Dynamic**. Es el tipo de fuente de recomendación que se desea obtener.
-* MealName1: es el alimento para la recomendación.
-* CourseType1: acepta únicamente alguno de los valores **MainCourse, Drink o Dessert**. Es el tipo de recomendación que se desea obtener.
+* dish1: número entero entre 1 y 40 correspondiente al identificador de la comida/bebida/postre según el menú.
 #### Parámetros Opcionales
-* MealName2: es el alimento para la recomendación.
-* CourseType2: acepta únicamente alguno de los valores **MainCourse, Drink o Dessert**. Es el tipo de recomendación que se desea obtener.
+* dish2: acepta entero entre 1 y 40 correspondiente al identificador de la comida/bebida/postre según el menú, debe ser diferente al platillo especificado en el parámetro dish1 y también debe ser de un tipo, consultar el menú.
 
-### Resultado
-El resultado retornado viene en una estructura como la siguiente: 
+### Salida
 
     "data": {
         "RecommendenMeals": [
@@ -40,115 +38,52 @@ El resultado retornado viene en una estructura como la siguiente:
     "message": string
 
 ## Gestor de reservaciones
+Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
 ### GET
 Esta solicitud devuelve los datos de disponibilidad del restaurante.
-#### Entrada
-La entrada está vacía.
+### URL
+https://us-central1-groovy-rope-416616.cloudfunctions.net/obtener-reservas/?time=all
+### Entrada
+La consulta de reservaciones que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
+#### Parámetros Requeridos
+* time: cadena de texto que únicamente puede tomar el valor "pasadas", "futuras" o  "all", donde "pasadas" devuelve las reservaciones pasadas del cliente, "futuras" devuelve las reservaciones futuras del cliente y "all" devuelve todas las reservaciones de todos los clientes.
+#### Parámetros Opcionales
+* user_id: número entero positivo que hace referencia a un usuario registrado en el sistema, este parámetro es requerido cuando el parámetro time toma el valor de "pasadas" o "futuras" y su función es filtrar los resultados a un usuario en especifíco, cuando time toma el valor de "all" este parámetro no debe pasarse.
 	
-#### Salidas
-Ejemplo:
-
-    "status_code": 200,
-    "message": "OK",
-    "data": {
-    "disponibilidad": [
-        {
-            "dia": "2024-04-07",
-            "horas": [
-                {
-                    "hora": "10:00",
-                    "mesas": {
-                        "1": true,
-                        "2": true,
-                        "3": true,
-                        "4": true,
-                        "5": true,
-                        "6": true,
-                        "7": true,
-                        "8": true,
-                        "9": true,
-                        "10": true
-                    }
-                }
-	        ]
-       }
-    ]
-
-
-### POST
-Esta solicitud crea una reservación en el restaurante.
-#### Entrada
-La entrada del gestor viene dado por un Json con el siguiente formato:
-
-
-    "nombre": String,
-    "cedula": String,
-    "dia": Date String in “YYYY-MM-DD”,
-    "hora": Time String  in “HH:MM”, HH in 24 hour format.
-    "mesa": String, must be numerical
-
-
-Un ejemplo:
-
-    "nombre": "Juan",
-    "cedula": "118670690",
-    "dia": "2024-04-07",
-    "hora": "12:00",
-    "mesa": "8"
-
-
-#### Salidas
-Esta solicitud tiene 4 posibles respuestas.
-1. Codigo 200:
-
-Este código nos indica que todo se ejecutó correctamente. 
-
-    "status_code": 200,
-    "message": "OK",
-    "data": {
-        "nombre": nombre,
-        "cedula": cedula,
-        "dia": dia,
-        "hora": hora,
-        "mesa": str(mesa),
-        "id_reservacion": id_reservacion
-    }
-
-
-Un ejemplo:
-
-    "status_code": 200,
-    "message": "OK",
-    "data": {
-        "nombre": “Juan”,
-        "cedula": “118670690”,
-        "dia": 2024-04-07",
-        "hora": "12:00",
-        "mesa": “8”,
-        "id_reservacion": 1
-    }
-
-
-2. Codigo 400:
-
-Este código nos indica que la reserva no es válida.
-
-    "status_code": 400,
-    "message": "Error: Mesa no disponible.",
-     "data": ""
+#### Salida
+```
+{
+  "data": [
+    {
+      "Reservation_ID": 1,
+      "User_ID": "client1",
+      "Number_Of_People": 4,
+      "Date_Reserved": "2021-12-01",
+      "Start_Time": "18:00:00",
+      "End_Time": "20:00:00"
+    },
+    {
+      "Reservation_ID": 2,
+      "User_ID": "client1",
+      "Number_Of_People": 6,
+      "Date_Reserved": "2021-12-01",
+      "Start_Time": "16:00:00",
+      "End_Time": "18:00:00"
+    },
+  ]
+}
+```
 
 ## Gestor de retroalimentación
 Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
 ### GET
 Esta solicitud devuelve una respuesta basada en el sentimiento del texto de entrada. 
-#### Entrada
-La entrada del gestor viene dado por un Json con el siguiente formato:
-
-    "texto": #texto
-
-Un ejemplo:
-
-    "texto": "I'm so happy!"
+### URL
+https://us-central1-groovy-rope-416616.cloudfunctions.net/feedback-chatbot/?texto=Iamsohappy
+### Entrada
+La consulta de reservaciones que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
+#### Parámetros Requeridos
+* texto: cadena de texto con una longitud mnima de 6 caracteres
 
 #### Salidas
 Esta solicitud tiene 4 posibles respuestas.
@@ -156,46 +91,26 @@ Esta solicitud tiene 4 posibles respuestas.
 
 Este código nos indica que todo se ejecutó correctamente. 
 
-    "status_code": 200,
-    "message": "OK",
-    "data": String
+Ejemplos:
 
-Un ejemplo:
-
-    "status_code": 200,
-    "message": "OK",
-    "data": "I understand. Thank you for sharing."
+    {"data": "That's wonderful to hear! We're glad you enjoyed your experience."}
 
 2. Codigo 400:
 
-Este código nos indica que la entrada no es válida. Existen 2 casos, el texto de entrada tiene una longitud menor a 5 o no se logró encontrar un texto de entrada. 
-
-    "status_code": 400,
-    "message": "Bad Request",
-    "data": String
+Este código nos indica que la entrada no es válida. Existen 2 casos, el texto de entrada tiene una longitud menor a 6 o no se logró encontrar un texto de entrada. 
 
 Ejemplos:
     
     1. Texto de entrada tiene una longitud menor a 5
-    "status_code": 400,
-    "message": "Bad Request",
-    "data": "Texto debe tener al menos 5 caracteres"
+    {"data": "Texto debe tener al menos 5 caracteres"}
 
     2. No se logró encontrar un texto de entrada
-    "status_code": 400,
-    "message": "Bad Request",
-    "data": "Texto no encontrado"
+    {"data": "Texto no encontrado"}
 
 3. Codigo 404
 
 Este código nos indica que el tipo de solicitud no existe.
 
-    "status_code": 404,
-    "message": "Not Found",
-    "data": String
-
 Ejemplo:
 
-    "status_code": 404,
-    "message": "Not Found",
-    "data": "Ruta no encontrada"
+    {"data": "Ruta no encontrada"}
