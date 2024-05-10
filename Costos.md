@@ -50,15 +50,17 @@ A continuación, se presenta una imágen con el detalle del costo estimado para 
 
 ***
 
-La información anterior se encuentra en el siguiente link: https://cloud.google.com/products/calculator?hl=es&dl=CiQ4YWY4YmZiZi02ZTY4LTRiMWMtYmY0MS01MzYxYmUzNThjMzIQExokMEI1REM5NDYtMjA0Ny00MkRGLTkwMTMtQzNCN0Y1QTgwNDRB
+La información anterior se encuentra en el siguiente link: https://cloud.google.com/products/calculator?hl=es&dl=CiRjMGNiYmE0Mi0xMjM0LTRmZDYtYWNiOS0yYzFhYjgxNjYyNzAQDBokMThBRUFEOTAtMUExQi00MEUxLTk1NDgtN0RDQUQxNjY5MzZG
 
-## Costos asociados a Github Actions 
+## Costos asociados a App Engine
 
-Para el despliegue del FrontEnd se utilizó Github Actions, lo cual se puede utilizar adquiriendo Github PRO. Esto tiene un costo de $4.67 USD al mes. Esto se suma a los precios mencionados en el apartado anterior.
+Para el despliegue del FrontEnd se utilizó App Engine de Google Cloud. Esto tiene un costo de $43,23 USD al mes. Esto se suma a los precios mencionados en el apartado anterior.
+
+***
 
 ## Costos finales
 
-En total, este proyecto necesita ... USD mensuales. 
+En total, este proyecto necesita $96,27 USD mensuales. 
 
 ## Optimización de costos
 
