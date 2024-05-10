@@ -30,16 +30,33 @@ Ejemplos:
 
 1. Entrada dish1 = 1
 
-`{"data": {"Main_Dish": "Pizza Margarita", "Drink": "Mojito", "Dessert": "Tiramisu"}}`
+```
+{
+  "data": {
+    "Main_Dish": "Pizza Margarita",
+    "Drink": "Mojito",
+    "Dessert": "Tiramisu"
+  }
+}
+```
 
-2. Entrada dish1 = 1, dish2 = 21
 
-`{"data": {"Main_Dish": "Pizza Margarita", "Drink": "Mojito", "Dessert": "Tiramisu"}}`
+2. Entrada dish1 = 2, dish2 = 22
+
+```
+{
+  "data": {
+    "Main_Dish": "Spaghetti Carbonara",
+    "Drink": "Margarita",
+    "Dessert": "Cheesecake"
+  }
+}
+```
 
 ## Gestor de reservaciones
 Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
 ### GET
-Esta solicitud devuelve los datos de disponibilidad del restaurante.
+Esta solicitud devuelve los datos de reservas por cliente del restaurante.
 ### URL
 https://us-central1-groovy-rope-416616.cloudfunctions.net/obtener-reservas/?time=all
 ### Entrada
@@ -72,6 +89,67 @@ La consulta de reservaciones que se desea realizar se va a hacer mediante el que
   ]
 }
 ```
+
+## Gestor de calendario
+Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
+### GET
+Esta solicitud devuelve los datos de disponibilidad por día del restaurante.
+### URL
+https://us-central1-groovy-rope-416616.cloudfunctions.net/obtener-calendario/?date=2050-05-04&start_time=13:00:00
+### Entrada
+La consulta del calendario que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
+#### Parámetros Requeridos
+* date: fecha que se desea consultar en el formato YYYY-MM-DD
+* start_time: hora que se desea consultar en el formato HH:mm:ss
+	
+#### Salida
+
+Ejemplo: parámetros de entrada, date=2050-05-04, start_time=13:00:00
+
+
+```
+{
+  "data": {
+    "available_tables": [
+      {
+        "Table_ID": 3,
+        "Chairs": 2
+      },
+      {
+        "Table_ID": 4,
+        "Chairs": 8
+      },
+      {
+        "Table_ID": 5,
+        "Chairs": 4
+      },
+      {
+        "Table_ID": 6,
+        "Chairs": 6
+      },
+      {
+        "Table_ID": 7,
+        "Chairs": 2
+      },
+      {
+        "Table_ID": 8,
+        "Chairs": 8
+      },
+      {
+        "Table_ID": 9,
+        "Chairs": 4
+      },
+      {
+        "Table_ID": 10,
+        "Chairs": 6
+      }
+    ]
+  },
+  "status": 200,
+  "message": "Calendario obtenido correctamente"
+}
+```
+
 
 ## Gestor de retroalimentación
 Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
