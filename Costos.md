@@ -64,4 +64,6 @@ En total, este proyecto necesita $96,27 USD mensuales.
 
 ## Optimización de costos
 
-A modo de recomendación ...
+El costo total mensual para mantener desplegados todos los servicios que componen el sistema es justificable y moderado, por lo que no se considera necesario realizar algún cambio para reducir los costos, sin embargo, continuación se mencionarán algunas mejoras posibles para reducir los costos en caso de ser necesario para un escenario dado en el que se requiera.
+
+Revisando los costos asociados a Google Cloud y App Engine, así como los detalles de las funciones y suscripciones utilizadas, se pueden sugerir varias medidas. En primer lugar, es crucial evaluar la necesidad real de cada Cloud Function y suscripción, eliminando aquellas que no aporten un valor significativo. Además, ajustar la configuración de recursos, como reducir el tamaño de las instancias o disminuir la capacidad de almacenamiento, puede optimizar los costos sin comprometer la calidad del servicio. Optimizar el uso de Pub/Sub agrupando mensajes o reduciendo la frecuencia de publicación, y ajustar la retención de mensajes, también puede ayudar a ahorrar costos. Implementar políticas de escalado automático en Google Cloud Functions y App Engine y establecer un sistema de monitoreo continuo del uso de recursos son medidas adicionales que pueden contribuir a una gestión más eficiente de los costos, reduciendo significativamente los gastos mensuales del proyecto mientras se mantiene un alto nivel de rendimiento y disponibilidad de la infraestructura en Google Cloud.
