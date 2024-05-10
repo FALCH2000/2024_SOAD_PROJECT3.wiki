@@ -26,16 +26,15 @@ La consulta de las comidas que se desea realizar se va a hacer mediante el query
 
 ### Salida
 
-    "data": {
-        "RecommendenMeals": [
-            {
-                "Name":"string",
-                "CourseType":"string"
-            }
-         ]
-     },
-    "success": bool
-    "message": string
+Ejemplos:
+
+1. Entrada dish1 = 1
+
+`{"data": {"Main_Dish": "Pizza Margarita", "Drink": "Mojito", "Dessert": "Tiramisu"}}`
+
+2. Entrada dish1 = 1, dish2 = 21
+
+`{"data": {"Main_Dish": "Pizza Margarita", "Drink": "Mojito", "Dessert": "Tiramisu"}}`
 
 ## Gestor de reservaciones
 Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
