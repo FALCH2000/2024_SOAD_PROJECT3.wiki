@@ -15,7 +15,7 @@ Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo
 Esta solicitud devuelve una recomendación de platillos del menú del restaurante en base a uno o dos platillos ingresados por el usuario.
 
 ### Endpoint
-/obtener-recomendacion/?dish1=1
+https://us-central1-soa-project3.cloudfunctions.net/obtener-recomendacion/?dish1=1
 
 ### Entrada
 La consulta de las comidas que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
@@ -58,7 +58,7 @@ Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo
 ### GET
 Esta solicitud devuelve los datos de reservas por cliente del restaurante.
 ### Endpoint
-/obtener-reservas/?time=all
+https://us-central1-soa-project3.cloudfunctions.net/obtener-reservas/?time=all
 ### Entrada
 La consulta de reservaciones que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
@@ -95,7 +95,7 @@ Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo
 ### GET
 Esta solicitud devuelve los datos de disponibilidad por día del restaurante.
 ### Endpoint
-/obtener-calendario/?date=2050-05-04&start_time=13:00:00
+https://us-central1-soa-project3.cloudfunctions.net/obtener-calendario/?date=2050-05-04&start_time=13:00:00
 ### Entrada
 La consulta del calendario que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
@@ -156,7 +156,7 @@ Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo
 ### GET
 Esta solicitud devuelve una respuesta basada en el sentimiento del texto de entrada. 
 ### Endpoint
-/feedback-chatbot/?texto=Iamsohappy
+https://us-central1-soa-project3.cloudfunctions.net/feedback-chatbot/?texto=Iamsohappy
 ### Entrada
 La consulta de reservaciones que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
