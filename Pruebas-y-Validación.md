@@ -128,7 +128,7 @@ token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNz
 ### Salida:
 ![obtener_reserva](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/c33fe1f9-3cdf-4584-89ea-b6c8e6a3bc34)
 
-## [GET] Crear reserva
+## [POST] Crear reserva
 URL: https://us-central1-soa-project3.cloudfunctions.net/broker
 
 ### Entradas:
@@ -155,7 +155,7 @@ URL: https://us-central1-soa-project3.cloudfunctions.net/broker
 ### Salida:
 ![image](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/0410ed2e-eaa3-4774-8f76-e9ecc50a4e46)
 
-## Editar reserva
+## [POST] Editar reserva
 URL: https://us-central1-soa-project3.cloudfunctions.net/broker
 
 ### Entradas:
@@ -178,7 +178,7 @@ URL: https://us-central1-soa-project3.cloudfunctions.net/broker
 
 ### Salida:
 
-## Eliminar reserva:
+## [POST] Eliminar reserva:
 
 URL: https://us-central1-soa-project3.cloudfunctions.net/broker
 
