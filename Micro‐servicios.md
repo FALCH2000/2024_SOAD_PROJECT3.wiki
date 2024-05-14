@@ -191,3 +191,50 @@ Este código nos indica que el tipo de solicitud no existe.
 Ejemplo:
 
     {"data": "Ruta no encontrada"}
+
+## Gestor de Authenticación
+Este Cloud Function está basado en una API HTTP, del cual solo contiene dos tipo de solicitud definida, Get y subscripciones por pub-sub.
+### Get
+#### Obtener-usuario
+
+https://us-central1-soa-project3.cloudfunctions.net/obtener-usuario
+
+Input: 
+1. username existente
+2. password encriptada con SHA256
+Retorna: 
+Debe retornar el token del usuario (string), un código 200 y un mensaje de confirmación. En caso de error, devuelve 400/401/404 dependiendo del error. 
+
+#### Verificar-usuario
+
+https://us-central1-soa-project3.cloudfunctions.net/verificar-usuario
+
+Input: 
+1. Un  solo JWT token encriptado con nuestra llave segura.
+Retorna: 
+Debe retornar un código 200 y un mensaje de confirmación. En caso que la verificación falle retorna un error 400/401/404 dependiendo del error. Ya sea que el usuario no se logró encontrar el usuario en la base de datos, el token expiró o la llave secreta no hace match.
+
+### Pub-sub
+#### crear-usuario
+input: 
+{
+        "method" : "crear-usuario",
+        "username" : "client2",
+        "password" : "hola",
+        "first_name" : "Pepe",
+        "last_name1" : "Rodriguez",
+        "last_name2" : "Gonzalez",
+        "security_question" : "What is your favorite color?",
+        "security_answer" : "Blue"
+}
+retorna: nada
+
+#### cambiar-contraseña
+input: 
+{
+        "method" : "cambiar-contrasena",
+        "username" : "client1",
+        "new_password" : "cifrado con sha256",
+        "security_answer" : "Manzana"
+}
+retorna: nada
