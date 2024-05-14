@@ -200,8 +200,8 @@ Este Cloud Function está basado en una API HTTP, del cual solo contiene dos tip
 https://us-central1-soa-project3.cloudfunctions.net/obtener-usuario
 
 Input: 
-1. username existente
-2. password encriptada con SHA256
+1. STRING:username existente
+2. STRING:password encriptada con SHA256
 Retorna: 
 Debe retornar el token del usuario (string), un código 200 y un mensaje de confirmación. En caso de error, devuelve 400/401/404 dependiendo del error. 
 
@@ -210,13 +210,14 @@ Debe retornar el token del usuario (string), un código 200 y un mensaje de conf
 https://us-central1-soa-project3.cloudfunctions.net/verificar-usuario
 
 Input: 
-1. Un  solo JWT token encriptado con nuestra llave segura.
+1. STRING:Un solo JWT token encriptado con nuestra llave segura.
 Retorna: 
 Debe retornar un código 200 y un mensaje de confirmación. En caso que la verificación falle retorna un error 400/401/404 dependiendo del error. Ya sea que el usuario no se logró encontrar el usuario en la base de datos, el token expiró o la llave secreta no hace match.
 
 ### Pub-sub
 #### crear-usuario
 input: 
+```
 {
         "method" : "crear-usuario",
         "username" : "client2",
@@ -227,14 +228,17 @@ input:
         "security_question" : "What is your favorite color?",
         "security_answer" : "Blue"
 }
+```
 retorna: nada
 
 #### cambiar-contraseña
-input: 
+input:
+ ```
 {
         "method" : "cambiar-contrasena",
         "username" : "client1",
         "new_password" : "cifrado con sha256",
         "security_answer" : "Manzana"
 }
+```
 retorna: nada
