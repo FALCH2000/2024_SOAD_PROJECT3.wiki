@@ -58,7 +58,7 @@ Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo
 ### GET
 Esta solicitud devuelve los datos de reservas por cliente del restaurante.
 ### Endpoint
-https://us-central1-soa-project3.cloudfunctions.net/obtener-reservas/?time=all
+https://us-central1-soa-project3.cloudfunctions.net/obtener-reserva/?time=all
 ### Entrada
 La consulta de reservaciones que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
