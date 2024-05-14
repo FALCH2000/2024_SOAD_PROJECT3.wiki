@@ -19,6 +19,35 @@ Esta prueba se realizo con Pytest. Junto a esto se debe mencionar que la prueba 
 # Pruebas de integración
 A continuación se listan las pruebas de integración donde se muestran las entradas de cada endpoint y las salidas esperadas
 
+
+## [POST] Crear usuario
+URL: https://us-central1-soa-project3.cloudfunctions.net/broker
+
+### Entradas:
+```
+{
+    "data": {
+        "method" : "crear-usuario",
+        "username" : "client5",
+        "password" : "Hola123456",
+        "first_name" : "Pepe",
+        "last_name1" : "Rodriguez",
+        "last_name2" : "Gonzalez",
+        "security_question" : "What is your favorite color?",
+        "security_answer" : "Blue"
+    }
+}
+
+```
+
+### Salida esperada:
+```
+{"response": "Usuario creado"}
+```
+
+### Salida:
+![crear-usuario](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/0b61721d-2d1a-4115-be0c-04febcd1a9e2)
+
 ## [GET] Iniciar sesion
 URL: https://us-central1-soa-project3.cloudfunctions.net/obtener-usuario?username=client1&password=client1
 
