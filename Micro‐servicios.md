@@ -14,8 +14,8 @@ Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo
 ### GET
 Esta solicitud devuelve una recomendación de platillos del menú del restaurante en base a uno o dos platillos ingresados por el usuario.
 
-### URL
-https://us-central1-groovy-rope-416616.cloudfunctions.net/obtener-recomendacion/?dish1=1
+### Endpoint
+/obtener-recomendacion/?dish1=1
 
 ### Entrada
 La consulta de las comidas que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
@@ -57,8 +57,8 @@ Ejemplos:
 Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
 ### GET
 Esta solicitud devuelve los datos de reservas por cliente del restaurante.
-### URL
-https://us-central1-groovy-rope-416616.cloudfunctions.net/obtener-reservas/?time=all
+### Endpoint
+/obtener-reservas/?time=all
 ### Entrada
 La consulta de reservaciones que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
@@ -94,8 +94,8 @@ La consulta de reservaciones que se desea realizar se va a hacer mediante el que
 Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
 ### GET
 Esta solicitud devuelve los datos de disponibilidad por día del restaurante.
-### URL
-https://us-central1-groovy-rope-416616.cloudfunctions.net/obtener-calendario/?date=2050-05-04&start_time=13:00:00
+### Endpoint
+/obtener-calendario/?date=2050-05-04&start_time=13:00:00
 ### Entrada
 La consulta del calendario que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
@@ -155,8 +155,8 @@ Ejemplo: parámetros de entrada, date=2050-05-04, start_time=13:00:00
 Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
 ### GET
 Esta solicitud devuelve una respuesta basada en el sentimiento del texto de entrada. 
-### URL
-https://us-central1-groovy-rope-416616.cloudfunctions.net/feedback-chatbot/?texto=Iamsohappy
+### Endpoint
+/feedback-chatbot/?texto=Iamsohappy
 ### Entrada
 La consulta de reservaciones que se desea realizar se va a hacer mediante el query del endpoint, los parámetros que se utilizan son los siguientes:
 #### Parámetros Requeridos
