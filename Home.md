@@ -4,7 +4,7 @@ Las secciones de la documentación son las siguientes:
 
 1. [Arquitectura](https://github.com/FALCH2000/2024_SOAD_PROJECT3/wiki/Arquitectura)
 
-1. [Servicios](https://github.com/FALCH2000/2024_SOAD_PROJECT3/wiki/Micro‐servicios)
+1. [Servicios](https://github.com/FALCH2000/2024_SOAD_PROJECT3/wiki/Servicios)
 
 1. [Seguridad y Escalabilidad](https://github.com/FALCH2000/2024_SOAD_PROJECT3/wiki/Seguridad-y-Escalabilidad)
 
