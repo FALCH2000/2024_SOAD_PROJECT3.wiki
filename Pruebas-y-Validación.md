@@ -175,8 +175,15 @@ URL: https://us-central1-soa-project3.cloudfunctions.net/broker
 }
 ```
 ### Salida esperada:
+```
+{
+    "response": "Reserva editada"
+}
+```
 
 ### Salida:
+![image](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/df2ecd3a-78d0-46fe-9811-68f92fc831b7)
+
 
 ## [POST] Eliminar reserva:
 
@@ -197,8 +204,14 @@ URL: https://us-central1-soa-project3.cloudfunctions.net/broker
 ```
 
 ### Salida esperada:
+```
+{
+    "response": "Reserva eliminada"
+}
+```
 
 ### Salida:
+![eliminar-reserva](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/d2faaf67-14d4-4ceb-b1ea-e1ce9896fea1)
 
 
 
