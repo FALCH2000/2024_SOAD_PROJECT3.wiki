@@ -6,8 +6,29 @@ Esta sección detalla las pruebas realizadas para el desarrollo del proyecto. Ex
 # Pruebas de integración
 A continuación se listan las pruebas de integración donde se muestran las entradas de cada endpoint y las salidas esperadas
 
-## Obtener menú
-Endpoint: https://us-central1-soa-project3.cloudfunctions.net/obtener-menu
+## [GET] Iniciar sesion
+URL: https://us-central1-soa-project3.cloudfunctions.net/obtener-usuario?username=client1&password=client1
+
+### Entradas:
+username: client1
+
+password: client1
+
+### Salida esperada:
+```
+{
+  "token": "",
+  "type": "client",
+  "status": 200,
+  "message": "Usuario encontrado y token generado."
+}
+```
+
+### Salida:
+![login](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/e53d3879-b5ad-4dc6-8ef7-1cdd2b1c7b15)
+
+## [GET] Obtener menú
+URL: https://us-central1-soa-project3.cloudfunctions.net/obtener-menu
 
 ### Entradas:
 No tiene entradas.
@@ -28,8 +49,8 @@ No tiene entradas.
 ### Salida:
 ![obtener_menu](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/ac19e8d6-3544-4f67-82c8-8fa43e9f9ea7)
 
-## Obtener calendario
-Endpoint: https://us-central1-soa-project3.cloudfunctions.net/obtener-calendario/?date=2019-12-12&start_time=12:00:00 
+## [GET] Obtener calendario
+URL: https://us-central1-soa-project3.cloudfunctions.net/obtener-calendario/?date=2019-12-12&start_time=12:00:00 
 
 ### Entradas:
 date: 2019-12-12
@@ -50,9 +71,9 @@ start_time: 12:00:00
 ### Salida:
 ![obtener_calendario](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/ba80ccd5-a9e3-4a81-969a-4495b7113cf5)
 
-## Feedback chatbot
+## [GET] Feedback chatbot
 
-Endpoint: https://us-central1-groovy-rope-416616.cloudfunctions.net/feedback-chatbot/?texto=Iamsohappy
+URL: https://us-central1-groovy-rope-416616.cloudfunctions.net/feedback-chatbot/?texto=Iamsohappy
 
 ### Entradas:
 texto: I am so happy
@@ -69,8 +90,8 @@ texto: I am so happy
 ### Salida:
 ![feedback](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/166746ad-7133-4f55-9ac0-6f5194ddbe0a)
 
-## Obtener recomendación
-Endpoint: https://us-central1-soa-project3.cloudfunctions.net/obtener-recomendacion/?dish1=1
+## [GET] Obtener recomendación
+URL: https://us-central1-soa-project3.cloudfunctions.net/obtener-recomendacion/?dish1=1
 
 ### Entradas:
 dish1: 1
@@ -89,9 +110,97 @@ dish1: 1
 ### Salida:
 ![obtener_recomendacion](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/6775a3d1-c899-4c3a-85fd-bdd3f9531846)
 
-## Obtener reserva
+## [GET] Obtener reserva
 
-Endpoint: 
+URL: https://us-central1-soa-project3.cloudfunctions.net/obtener-reserva/?time=pasadas&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MDk3NjV9.iJYTBPKRJTKNj0DrKeMCtOI3X4h3CIQKPcuHVk4kb7E
+
+### Entradas:
+time: pasadas
+
+token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MDk3NjV9.iJYTBPKRJTKNj0DrKeMCtOI3X4h3CIQKPcuHVk4kb7E
+
+### Salida esperada:
+```
+{
+  "data": []
+}
+```
+### Salida:
+![obtener_reserva](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/c33fe1f9-3cdf-4584-89ea-b6c8e6a3bc34)
+
+## [GET] Crear reserva
+URL: https://us-central1-soa-project3.cloudfunctions.net/broker
+
+### Entradas:
+```
+{
+	"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MDk3NjV9.iJYTBPKRJTKNj0DrKeMCtOI3X4h3CIQKPcuHVk4kb7E",
+	"data": {
+    	"method": "crear-reserva",
+    	"number_of_people": "7",
+    	"reservation_date": "2050-05-04",
+    	"start_time": "14:00:00",
+    	"selected_tables": [
+        	3
+    	]
+	}
+}
+```
+### Salida esperada:
+```
+{
+    "response": "Reserva creada"
+}
+```
+### Salida:
+![image](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/0410ed2e-eaa3-4774-8f76-e9ecc50a4e46)
+
+## Editar reserva
+URL: https://us-central1-soa-project3.cloudfunctions.net/broker
+
+### Entradas:
+```
+{
+	"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MTA1ODd9.Rin0Jgptv9jqTbarxW1W6j-zmYCqiloow4Bx9VTyVJw",
+	"data": {
+    	"method": "editar-reserva",
+        "reservation_id" : "6",
+    	"number_of_people": "8",
+    	"reservation_date": "2050-05-04",
+    	"start_time": "14:00:00",
+    	"selected_tables": [
+        	3
+    	]
+	}
+}
+```
+### Salida esperada:
+
+### Salida:
+
+## Eliminar reserva:
+
+URL: https://us-central1-soa-project3.cloudfunctions.net/broker
+
+### Entradas:
+
+```
+{
+	"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MTA1ODd9.Rin0Jgptv9jqTbarxW1W6j-zmYCqiloow4Bx9VTyVJw",
+	"data": {
+    	"method": "eliminar-reserva",
+        "reservation_id" : "6",
+    	"reservation_date": "2050-05-04",
+    	"start_time": "14:00:00"
+	}
+}
+```
+
+### Salida esperada:
+
+### Salida:
+
+
 
 # Pruebas de carga
 Se realizaron 100 peticiones al servicio, dentro de los logs de Google se encuentran las estadísticas de cada una. Con esto se logran sacar ciertas estadísticas. Esto se puede ver en la siguiente imagen.
