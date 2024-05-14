@@ -54,8 +54,8 @@ Ejemplos:
 ```
 
 ## Gestor de reservaciones
-Este Cloud Function está basado en una API HTTP, del cual solo contiene un tipo de solicitud definida, Get. 
-### GET
+Este Cloud Function está basado en una API HTTP, el cual contiene los tipos de request Get y Post.
+### [GET] Obtener reservas
 Esta solicitud devuelve los datos de reservas por cliente del restaurante.
 ### Endpoint
 https://us-central1-soa-project3.cloudfunctions.net/obtener-reserva/?time=all
@@ -88,6 +88,85 @@ La consulta de reservaciones que se desea realizar se va a hacer mediante el que
     },
   ]
 }
+```
+
+### [Post] Crear reserva
+
+Esta solicitud crea una reserva para un cliente.
+### Endpoint
+https://us-central1-soa-project3.cloudfunctions.net/broker
+### Entrada
+La consulta de reservaciones que se desea realizar se va a hacer mediante el json del body del endpoint, el json tiene la siguiente forma:
+#### Parámetros Requeridos
+```
+{
+	"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MjE0NDB9.KEiDcKo9oIbRFfX_jwwyTCzWdlL6gIltVrBYKhQF4rc",
+	"data": {
+    	"method": "crear-reserva",
+    	"number_of_people": "7",
+    	"reservation_date": "2050-05-04",
+    	"start_time": "16:00:00",
+    	"selected_tables": [
+        	5
+    	]
+	}
+}
+```	
+#### Salida
+```
+{"response": "Reserva creada"}
+```
+
+### [Post] Editar reserva
+
+Esta solicitud edita la reserva de un cliente.
+### Endpoint
+https://us-central1-soa-project3.cloudfunctions.net/broker
+### Entrada
+La edicion de reservaciones que se desea realizar se va a hacer mediante el json del body del endpoint, el json tiene la siguiente forma:
+#### Parámetros Requeridos
+```
+{
+	"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MTA1ODd9.Rin0Jgptv9jqTbarxW1W6j-zmYCqiloow4Bx9VTyVJw",
+	"data": {
+    	"method": "editar-reserva",
+        "reservation_id" : "6",
+    	"number_of_people": "8",
+    	"reservation_date": "2050-05-04",
+    	"start_time": "14:00:00",
+    	"selected_tables": [
+        	3
+    	]
+	}
+}
+```	
+#### Salida
+```
+{"response": "Reserva editada"}
+```
+
+### [Post] Eliminar reserva
+
+Esta solicitud elimina la reserva de un cliente.
+### Endpoint
+https://us-central1-soa-project3.cloudfunctions.net/broker
+### Entrada
+La eliminacion de reservaciones que se desea realizar se va a hacer mediante el json del body del endpoint, el json tiene la siguiente forma:
+#### Parámetros Requeridos
+```
+{
+	"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNsaWVudDEiLCJwYXNzd29yZCI6ImNsaWVudDEiLCJleHAiOjE3MTU3MjI3OTl9.FKxRYAdM0b3-OcwjnIp5Nwgbmkv25NESZy8HZ_td1oc",
+	"data": {
+    	"method": "eliminar-reserva",
+        "reservation_id" : "6",
+    	"reservation_date": "2050-05-04",
+    	"start_time": "14:00:00"
+	}
+}
+```	
+#### Salida
+```
+{"response": "Reserva eliminada"}
 ```
 
 ## Gestor de calendario
