@@ -1,7 +1,20 @@
 Esta sección detalla las pruebas realizadas para el desarrollo del proyecto. Existen 3 módulos que se revisaron mediante pruebas. Estas corresponden a los micro-servicios. Gestor de recomendaciones, reservas y retroalimentación.
 
 # Pruebas Unitarias
+A continuiación se presentan algunas pruebas unitarias. Esto no quiere decir que las pruebas no se hayan realizado si no que despues de cierta cantidad se vuelven redundantes tantas imagenes en la documentación. Si se quieren ver de manera individual se pueden ver en el archivo test de cada servicio correspondiente. Junto a esto se debe mencionar que para probarlos se realizo una combinación de las librerias de PYtest y coverage.
 
+## Verificar-usuario
+En este caso, la función tiene 4 test, se valida que devuelva el resultado esperado en el caso que el token sea válido y correcto, que el token no sea válido, que este expirado. En este caso se realizó con coverage
+![image](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/5053572/7ea15c7b-0607-4e4c-9f42-896867f1e920)
+
+## crear-usuario
+En este caso, la función tiene 4 test, se valida que devuelva el resultado esperado en el caso que los datos sean válidos y correctos,que hagan falta parámetros sea válido, que no sean válidos los datos y finalmente, un método diferente. En este caso se realizó con coverage.
+
+![image](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/5053572/ae89c984-954e-4c8e-9caf-4132e0d508ad)
+
+## Obtener-datos-menu
+Esta prueba se realizo con Pytest. Junto a esto se debe mencionar que la prueba es relativamente sencilla, ya que, solo se verifica que vengan los datos esperados.
+![image](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/5053572/8a2d61f4-5ca7-4c4c-b42c-82e7110fab54)
 
 # Pruebas de integración
 A continuación se listan las pruebas de integración donde se muestran las entradas de cada endpoint y las salidas esperadas
