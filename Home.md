@@ -3,7 +3,7 @@ Este proyecto corresponde al Tercer proyecto programado del curso de Arquitectur
 El front-end del sistema se puede acceder mediante el siguiente URL:
 https://soa-project3.uc.r.appspot.com/#/homepage
 
-La versión final del código fuente del sistema se encuentra en la rama Main de este repositorio.
+La versión final del código fuente del sistema se encuentra en la rama Main de este repositorio: https://github.com/FALCH2000/2024_SOAD_PROJECT3/tree/main
 
 Las secciones de la documentación son las siguientes:
 
