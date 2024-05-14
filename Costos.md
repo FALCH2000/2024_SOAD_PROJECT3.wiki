@@ -55,6 +55,7 @@ La información anterior se encuentra en el siguiente link: https://cloud.google
 ## Costos asociados a App Engine
 
 Para el despliegue del FrontEnd se utilizó App Engine de Google Cloud. Esto tiene un costo de $43,23 USD al mes. Esto se suma a los precios mencionados en el apartado anterior.
+![front](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/9a7f3dd0-a917-4dd6-88cb-127cf73555cb)
 
 ***
 
