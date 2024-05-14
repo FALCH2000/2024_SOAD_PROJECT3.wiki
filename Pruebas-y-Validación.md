@@ -17,9 +17,52 @@ Se realiza una prueba unitaria con pytest consultando las funciones de forma ind
 
 
 # Pruebas de integración
-Para integrar los módulos a “producción” estos debían pasar por todas las pruebas que traían, de forma que git workflow mostrará que aprobaron las pruebas. Junto a esto, se realizaron pruebas desde python llamando a la API directamente mediante HTTP.
+A continuación se listan las pruebas de integración donde se muestran las entradas de cada endpoint y las salidas esperadas
 
-![image](https://github.com/FALCH2000/2024_SOAD_PROJECT2/assets/5053572/3f60e11d-d80d-4770-8860-250f7185db55)
+## Obtener menú
+Endpoint: https://us-central1-soa-project3.cloudfunctions.net/obtener-menu
+
+### Entradas:
+No tiene entradas.
+
+### Salida esperada:
+```
+{
+  "data": {
+    "types": [],
+    "MainCourses": [],
+    "Drinks": [],
+    "Desserts": []
+  },
+  "status": 200,
+  "message": "Menu obtenido correctamente"
+}
+```
+### Salida:
+![obtener_menu](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/ac19e8d6-3544-4f67-82c8-8fa43e9f9ea7)
+
+## Obtener calendario
+Endpoint: https://us-central1-soa-project3.cloudfunctions.net/obtener-calendario/?date=2019-12-12&start_time=12:00:00 
+
+### Entradas:
+date: 2019-12-12
+
+start_time: 12:00:00 
+
+### Salida esperada:
+```
+{
+  "data": {
+    "available_tables": []
+  },
+  "status": 200,
+  "message": "Mesas disponibles obtenidas correctamente."
+}
+```
+
+### Salida:
+![obtener_calendario](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/ba80ccd5-a9e3-4a81-969a-4495b7113cf5)
+
 
 # Pruebas de carga
 Se realizaron 100 peticiones al servicio, dentro de los logs de Google se encuentran las estadísticas de cada una. Con esto se logran sacar ciertas estadísticas. Esto se puede ver en la siguiente imagen.
