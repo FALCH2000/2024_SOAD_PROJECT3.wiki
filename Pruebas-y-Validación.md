@@ -63,6 +63,48 @@ start_time: 12:00:00
 ### Salida:
 ![obtener_calendario](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/ba80ccd5-a9e3-4a81-969a-4495b7113cf5)
 
+## Feedback chatbot
+
+Endpoint: https://us-central1-groovy-rope-416616.cloudfunctions.net/feedback-chatbot/?texto=Iamsohappy
+
+### Entradas:
+texto: I am so happy
+
+### Salida esperada:
+```
+{
+  "status_code": 200,
+  "message": "OK",
+  "data": "That's wonderful to hear! We're glad you enjoyed your experience."
+}
+```
+
+### Salida:
+![feedback](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/166746ad-7133-4f55-9ac0-6f5194ddbe0a)
+
+## Obtener recomendación
+Endpoint: https://us-central1-soa-project3.cloudfunctions.net/obtener-recomendacion/?dish1=1
+
+### Entradas:
+dish1: 1
+
+### Salida esperada:
+```
+{
+  "data": {
+    "Main_Dish": "Pizza Margarita",
+    "Drink": "Mojito",
+    "Dessert": "Tiramisu"
+  }
+}
+```
+
+### Salida:
+![obtener_recomendacion](https://github.com/FALCH2000/2024_SOAD_PROJECT3/assets/44324449/6775a3d1-c899-4c3a-85fd-bdd3f9531846)
+
+## Obtener reserva
+
+Endpoint: 
 
 # Pruebas de carga
 Se realizaron 100 peticiones al servicio, dentro de los logs de Google se encuentran las estadísticas de cada una. Con esto se logran sacar ciertas estadísticas. Esto se puede ver en la siguiente imagen.
